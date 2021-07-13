@@ -61,6 +61,8 @@ Contributors
 
 * Sebastien Alix <sebastien.alix@osiell.com>
 * Holger Brunn <hbrunn@therp.nl>
+* Pieter Paulussen <pieter.paulussen@me.com>
+* Tom Blauwendraat <tom@sunflowerweb.nl>
 
 Images
 ------

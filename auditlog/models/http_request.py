@@ -13,19 +13,19 @@ class AuditlogHTTPRequest(models.Model):
     _order = "create_date DESC"
     _rec_name = 'display_name'
 
-    display_name = fields.Char(u"Name", compute="_display_name")
+    display_name = fields.Char(u"Name", compute="_compute_display_name")
     name = fields.Char(u"Path")
     root_url = fields.Char(u"Root URL")
     user_id = fields.Many2one(
         'res.users', string=u"User")
     http_session_id = fields.Many2one(
-        'auditlog.http.session', string=u"Session")
+        'auditlog.http.session', string=u"Session", index=True)
     user_context = fields.Char(u"Context")
     log_ids = fields.One2many(
         'auditlog.log', 'http_request_id', string=u"Logs")
 
     @api.multi
-    def _display_name(self):
+    def _compute_display_name(self):
         for httprequest in self:
             create_date = fields.Datetime.from_string(httprequest.create_date)
             tz_create_date = fields.Datetime.context_timestamp(
