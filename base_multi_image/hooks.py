@@ -33,17 +33,15 @@ def pre_init_hook_for_submodules(cr, model, field):
                 )
                 SELECT
                     id,
-                    '%(model)s',
+                    %%s,
                     'db',
-                    '%(field)s'
+                    %(field)s
                 FROM
                     %(table)s
                 WHERE
                     %(field)s IS NOT NULL
-            """, {
-                "model": AsIs(model),
-                "table": AsIs(env[model]._table),
-                "field": AsIs(field)}
+            """, {"table": AsIs(env[model]._table), "field": AsIs(field)},
+            (model,)
         )
 
 

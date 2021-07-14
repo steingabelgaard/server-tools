@@ -20,15 +20,14 @@ addon | version | summary
 --- | --- | ---
 [admin_technical_features](admin_technical_features/) | 8.0.0.1.0 | Checks the technical features box for admin user.
 [attachment_metadata](attachment_metadata/) | 8.0.1.0.0 | Attachment Metadata
-[auditlog](auditlog/) | 8.0.2.1.0 | Audit Log
+[auditlog](auditlog/) | 8.0.1.3.0 | Audit Log
 [auth_admin_passkey](auth_admin_passkey/) | 8.0.2.1.1 | Authentification - Admin Passkey
 [auth_brute_force](auth_brute_force/) | 8.0.1.0.0 | Tracks Authentication Attempts and Prevents Brute-force Attacks module
 [auth_dynamic_groups](auth_dynamic_groups/) | 8.0.1.0.0 | Have membership conditions for certain groups
 [auth_from_http_remote_user](auth_from_http_remote_user/) | 8.0.1.0.0 | Authenticate via HTTP Remote User
 [auth_signup_verify_email](auth_signup_verify_email/) | 8.0.1.0.0 | Force uninvited users to use a good email for signup
 [auth_supplier](auth_supplier/) | 8.0.1.0.0 | Auth Supplier
-[auth_totp](auth_totp/) | 8.0.1.0.0 | Allows users to enable MFA and add optional trusted devices
-[auto_backup](auto_backup/) | 8.0.1.0.4 | Backups database
+[auto_backup](auto_backup/) | 8.0.1.0.3 | Backups database
 [base_concurrency](base_concurrency/) | 8.0.1.1.0 | Base Concurrency
 [base_custom_info](base_custom_info/) | 8.0.1.0.0 | Add custom field in models
 [base_debug4all](base_debug4all/) | 8.0.1.0.0 | Shows full debug options for all users
@@ -36,14 +35,14 @@ addon | version | summary
 [base_external_dbsource](base_external_dbsource/) | 8.0.1.3.0 | External Database Sources
 [base_field_validator](base_field_validator/) | 8.0.1.0.0 | Validate fields using regular expressions
 [base_import_match](base_import_match/) | 8.0.1.0.1 | Try to avoid duplicates before importing
-[base_import_odoo](base_import_odoo/) | 8.0.1.0.2 | Import records from another Odoo instance
+[base_import_odoo](base_import_odoo/) | 8.0.1.0.1 | Import records from another Odoo instance
 [base_import_security_group](base_import_security_group/) | 8.0.1.0.0 | Group-based permissions for importing CSV files
 [base_ir_filters_active](base_ir_filters_active/) | 8.0.1.0.0 | Allows you to disable (hide) filters
 [base_manifest_extension](base_manifest_extension/) | 8.0.1.0.0 | Adds some useful keys to manifest files
 [base_mixin_restrict_field_access](base_mixin_restrict_field_access/) | 8.0.1.0.0 | Make it simple to restrict read and/or write access to certain fields base on some condition
 [base_module_doc_rst](base_module_doc_rst/) | 8.0.1.0.0 | Modules Technical Guides in RST and Relationship Graphs
-[base_multi_image](base_multi_image/) | 8.0.2.0.1 | Allow multiple images for database objects
-[base_name_search_improved](base_name_search_improved/) | 8.0.1.2.0 | Friendlier search when typing in relation fields
+[base_multi_image](base_multi_image/) | 8.0.2.0.0 | Allow multiple images for database objects
+[base_name_search_improved](base_name_search_improved/) | 8.0.1.0.2 | Friendlier search when typing in relation fields
 [base_optional_quick_create](base_optional_quick_create/) | 8.0.0.1.0 | Avoid 'quick create' on m2o fields, on a 'by model' basis
 [base_report_auto_create_qweb](base_report_auto_create_qweb/) | 8.0.1.0.0 | Report qweb auto generation
 [base_search_fuzzy](base_search_fuzzy/) | 8.0.1.0.0 | Fuzzy search with the PostgreSQL trigram extension
@@ -51,7 +50,7 @@ addon | version | summary
 [base_user_gravatar](base_user_gravatar/) | 8.0.1.0.0 | Synchronize Gravatar image
 [base_user_reset_access](base_user_reset_access/) | 8.0.1.0.0 | Reset User Access Right
 [base_user_role](base_user_role/) | 8.0.1.2.0 | User roles
-[base_view_inheritance_extension](base_view_inheritance_extension/) | 8.0.1.1.0 | Adds more operators for view inheritance
+[base_view_inheritance_extension](base_view_inheritance_extension/) | 8.0.1.0.0 | Adds more operators for view inheritance
 [cron_inactivity_period](cron_inactivity_period/) | 8.0.1.0.0 | Inactivity Periods for Cron Jobs
 [cron_run_manually](cron_run_manually/) | 8.0.1.0.0 | Call cron jobs from their form view
 [database_cleanup](database_cleanup/) | 8.0.0.1.0 | Database cleanup
@@ -94,7 +93,7 @@ addon | version | summary
 [users_ldap_groups](users_ldap_groups/) | 8.0.1.2.2 | Adds user accounts to groups based on rules defined by the administrator.
 [users_ldap_mail](users_ldap_mail/) | 8.0.1.0.0 | LDAP mapping for user name and e-mail
 [users_ldap_populate](users_ldap_populate/) | 8.0.1.2.1 | Create users from LDAP before they log in
-[users_ldap_push](users_ldap_push/) | 8.0.1.1.0 | Creates a ldap entry when you create a user in Odoo
+[users_ldap_push](users_ldap_push/) | 8.0.1.0.0 | Creates a ldap entry when you create a user in Odoo
 [web_context_tunnel](web_context_tunnel/) | 8.0.2.0.0 | Web Context Tunnel
 
 

@@ -146,10 +146,7 @@ class SQLRequestMixin(models.AbstractModel):
 
         params = params or {}
         # pylint: disable=sql-injection
-        if params:
-            query = self.query % params
-        else:
-            query = self.query
+        query = self.query % params
         query = query.decode('utf-8')
 
         if mode in ('fetchone', 'fetchall'):

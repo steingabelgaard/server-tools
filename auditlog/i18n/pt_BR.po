@@ -48,11 +48,6 @@ msgid "Action"
 msgstr "Ação"
 
 #. module: auditlog
-#: view:website:auditlog.view_auditlog_log_qweb
-msgid "Added"
-msgstr ""
-
-#. module: auditlog
 #: model:ir.ui.menu,name:auditlog.menu_audit
 msgid "Audit"
 msgstr "Auditar"
@@ -90,11 +85,6 @@ msgstr "Histórico de Auditoria - Regras"
 #. module: auditlog
 #: model:ir.model,name:auditlog.model_auditlog_methods
 msgid "Auditlog custom methods"
-msgstr ""
-
-#. module: auditlog
-#: view:website:auditlog.view_auditlog_log_qweb
-msgid "Change"
 msgstr ""
 
 #. module: auditlog
@@ -139,7 +129,6 @@ msgstr ""
 
 #. module: auditlog
 #: view:auditlog.log:auditlog.view_auditlog_log_search
-#: view:website:auditlog.view_auditlog_log_qweb
 msgid "Date"
 msgstr "Data"
 
@@ -150,8 +139,8 @@ msgstr "Descrição"
 
 #. module: auditlog
 #: field:auditlog.autovacuum,display_name:0 field:auditlog.log,display_name:0
-#: field:auditlog.log.line,display_name:0 field:auditlog.methods,display_name:0
-#: field:auditlog.rule,display_name:0
+#: field:auditlog.log.line,display_name:0
+#: field:auditlog.methods,display_name:0 field:auditlog.rule,display_name:0
 msgid "Display Name"
 msgstr "Nome para Mostrar"
 
@@ -168,15 +157,8 @@ msgstr "Registro rápido"
 
 #. module: auditlog
 #: field:auditlog.log.line,field_id:0
-#: view:website:auditlog.view_auditlog_log_qweb
 msgid "Field"
 msgstr "Campo"
-
-#. module: auditlog
-#: code:addons/auditlog/models/rule.py:247
-#, python-format
-msgid "Field 'model_id' cannot be empty."
-msgstr ""
 
 #. module: auditlog
 #: view:auditlog.log:auditlog.view_auditlog_log_form
@@ -325,7 +307,7 @@ msgid "Method"
 msgstr "Método"
 
 #. module: auditlog
-#: code:addons/auditlog/models/rule.py:185
+#: code:addons/auditlog/models/rule.py:181
 #, python-format
 msgid "Method %s does not exist for model %s."
 msgstr ""
@@ -335,11 +317,6 @@ msgstr ""
 #: field:auditlog.log,model_id:0 field:auditlog.rule,model_id:0
 msgid "Model"
 msgstr "Modelo"
-
-#. module: auditlog
-#: field:auditlog.log,model_name:0 field:auditlog.rule,model_name:0
-msgid "Model Name"
-msgstr ""
 
 #. module: auditlog
 #: field:auditlog.http.request,display_name:0
@@ -359,28 +336,6 @@ msgid "New value Text"
 msgstr "Novo Valor de Texto"
 
 #. module: auditlog
-#: view:website:auditlog.view_auditlog_log_qweb
-msgid "No change"
-msgstr ""
-
-#. module: auditlog
-#: code:addons/auditlog/models/log.py:76
-#, python-format
-msgid "No field defined to create line."
-msgstr ""
-
-#. module: auditlog
-#: code:addons/auditlog/models/rule.py:229
-#, python-format
-msgid "No model defined to create line."
-msgstr ""
-
-#. module: auditlog
-#: view:website:auditlog.view_auditlog_log_qweb
-msgid "Object"
-msgstr ""
-
-#. module: auditlog
 #: field:auditlog.log.line,old_value:0
 msgid "Old Value"
 msgstr "Valor Antigo"
@@ -395,16 +350,6 @@ msgstr "Valor Antigo de Texto"
 #: field:auditlog.http.request,name:0
 msgid "Path"
 msgstr "Caminho"
-
-#. module: auditlog
-#: model:ir.actions.report.xml,name:auditlog.report_auditlog_log
-msgid "Print log"
-msgstr ""
-
-#. module: auditlog
-#: view:website:auditlog.view_auditlog_log_qweb
-msgid "Removed"
-msgstr ""
 
 #. module: auditlog
 #: view:auditlog.log:auditlog.view_auditlog_log_search
@@ -518,20 +463,9 @@ msgid "Subscribed"
 msgstr "Inscrito"
 
 #. module: auditlog
-#: field:auditlog.log,model_model:0 field:auditlog.rule,model_model:0
-msgid "Technical Model Name"
-msgstr ""
-
-#. module: auditlog
 #: field:auditlog.log.line,field_name:0
 msgid "Technical name"
 msgstr "Nome técnico"
-
-#. module: auditlog
-#: code:addons/auditlog/models/log.py:88
-#, python-format
-msgid "The field 'field_id' cannot be empty."
-msgstr ""
 
 #. module: auditlog
 #: sql_constraint:auditlog.rule:0
@@ -563,7 +497,7 @@ msgstr ""
 #: view:auditlog.http.session:auditlog.view_auditlog_http_session_search
 #: field:auditlog.http.session,user_id:0
 #: view:auditlog.log:auditlog.view_auditlog_log_search
-#: field:auditlog.log,user_id:0 view:website:auditlog.view_auditlog_log_qweb
+#: field:auditlog.log,user_id:0
 msgid "User"
 msgstr "Usuário"
 
@@ -593,7 +527,7 @@ msgid "Values"
 msgstr "Valores"
 
 #. module: auditlog
-#: code:addons/auditlog/models/rule.py:698
+#: code:addons/auditlog/models/rule.py:662
 #, python-format
 msgid "View logs"
 msgstr "Ver Histórico"

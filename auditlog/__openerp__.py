@@ -4,13 +4,13 @@
 
 {
     'name': "Audit Log",
-    'version': "8.0.2.1.0",
+    'version': "8.0.1.3.0",
     'author': "ABF OSIELL,Odoo Community Association (OCA)",
     'license': "AGPL-3",
     'website': "http://www.osiell.com",
     'category': "Tools",
     'depends': [
-        'report',
+        'base',
     ],
     'data': [
         'security/ir.model.access.csv',
