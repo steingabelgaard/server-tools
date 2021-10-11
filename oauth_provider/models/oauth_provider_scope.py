@@ -89,7 +89,7 @@ class OAuthProviderScope(models.Model):
             # Retrieve data of the matching records, depending on the scope's
             # fields
             records = self.env[model].search(filter_domain)
-            for record_data in records.read(scope.field_ids.mapped("name")):
+            for record_data in records.read(scope.sudo().field_ids.mapped("name")):
                 for field, value in record_data.items():
                     if isinstance(value, tuple):
                         # Return only the name for a many2one
