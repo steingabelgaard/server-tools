@@ -67,7 +67,7 @@ class OAuth2ProviderController(http.Controller):
         )
 
     @http.route(
-        "/oauth2/authorize",
+        ["/oauth2/authorize", "/oauth2/auth"],
         type="http",
         auth="user",
         methods=["GET"],
