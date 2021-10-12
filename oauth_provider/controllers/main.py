@@ -316,6 +316,8 @@ class OAuth2ProviderController(http.Controller):
         )
         if "id" in user_data:
             data.update(user_id=token.generate_user_id())
+            data.update(client_id=token.client_id.identifier)
+        _logger.info('oauth2 tokeninfo: %s', data)
         return self._json_response(data=data)
 
     @http.route("/oauth2/userinfo", type="http", auth="none", methods=["GET"])
