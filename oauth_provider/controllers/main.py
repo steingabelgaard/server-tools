@@ -315,8 +315,12 @@ class OAuth2ProviderController(http.Controller):
             "res.users", res_id=token.user_id.id
         )
         if "id" in user_data:
-            data.update(user_id=token.generate_user_id())
-            data.update(client_id=token.client_id.identifier)
+            partner = token.user_id.partner_id
+            data.update({'user_id': partner.id,
+                         'client_id': token.client_id.identifier,
+                         'email': partner.email,
+                         'name': partner.name})
+            
         _logger.info('oauth2 tokeninfo: %s', data)
         return self._json_response(data=data)
 
