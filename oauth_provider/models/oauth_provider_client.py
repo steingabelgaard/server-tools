@@ -87,7 +87,7 @@ class OAuthProviderClient(models.Model):
         string="OAuth Redirect URIs",
         help="Allowed redirect URIs for the client.",
     )
-
+    legacy_mode = fields.Boolean("Legacy Mode", help="Mimic old oauth provider")
     _sql_constraints = [
         (
             "identifier_unique",

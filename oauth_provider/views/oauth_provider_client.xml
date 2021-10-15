@@ -30,6 +30,7 @@
                             <field name="identifier"/>
                             <field name="secret"/>
                             <field name="application_type"/>
+                            <field name="legacy_mode"/>
                         </group>
                         <group>
                             <field name="skip_authorization" attrs="{'invisible': [('application_type', 'not in', ('mobile application', 'web application'))]}"/>

@@ -302,25 +302,29 @@ class OAuth2ProviderController(http.Controller):
         token_lifetime = (
             fields.Datetime.from_string(token.expires_at) - datetime.now()
         ).seconds
-        # Base data to return
-        data = {
-            "audience": token.client_id.identifier,
-            "scopes": " ".join(token.scope_ids.mapped("code")),
-            "expires_in": token_lifetime,
-        }
 
-        # Add the oauth user identifier, if user's information access is
-        # allowed by the token's scopes
-        user_data = token.get_data_for_model(
-            "res.users", res_id=token.user_id.id
-        )
-        if "id" in user_data:
-            partner = token.user_id.partner_id
-            data.update({'user_id': partner.id,
-                         'client_id': token.client_id.identifier,
-                         'email': partner.email,
-                         'name': partner.name})
-            
+        if token.client_id.legacy_mode:
+            partner = token.sudo().user_id.partner_id
+            data = {'user_id': partner.id,
+                    'client_id': token.client_id.identifier,
+                    'email': partner.email,
+                    'name': partner.name}
+
+        else:
+            # Base data to return
+            data = {
+                "audience": token.client_id.identifier,
+                "scopes": " ".join(token.scope_ids.mapped("code")),
+                "expires_in": token_lifetime,
+            }
+
+            # Add the oauth user identifier, if user's information access is
+            # allowed by the token's scopes
+            user_data = token.get_data_for_model(
+                "res.users", res_id=token.user_id.id
+            )
+            if "id" in user_data:
+                data.update(user_id=token.generate_user_id())
         _logger.info('oauth2 tokeninfo: %s', data)
         return self._json_response(data=data)
 
