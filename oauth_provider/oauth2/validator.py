@@ -33,29 +33,30 @@ class OdooValidator(RequestValidator):
             )
             request.odoo_user = http.request.env.user
             request.client.client_id = request.client.identifier
+            request.client_id = request.client.identifier
 
     def _extract_auth(self, request):
         """ Extract auth string from request headers """
         auth = request.headers.get("Authorization", " ")
         auth_type, auth_string = auth.split(" ", 1)
         if auth_type != "Basic":
-            return ""
+            return b""
 
         return auth_string
 
     def authenticate_client(self, request, *args, **kwargs):
         """ Authenticate the client """
         auth_string = self._extract_auth(request)
-        auth_string_decoded = base64.b64decode(auth_string)
+        auth_string_decoded = base64.b64decode(auth_string).decode('utf-8')
 
         # If we don't have a proper auth string, get values in the request body
         if ":" not in auth_string_decoded:
             client_id = request.client_id
-            client_secret = request.client_secret
+            client_secret = request.client_secret if request.client_secret else request.secret_code
         else:
             client_id, client_secret = auth_string_decoded.split(":", 1)
 
-        self._load_client(request)
+        self._load_client(request, client_id=client_id)
         return (request.client.identifier == client_id) and (
             request.client.secret or ""
         ) == (client_secret or "")
@@ -97,6 +98,7 @@ class OdooValidator(RequestValidator):
                 ("code", "=", code),
             ]
         )
+        _logger.info('REDIRECT CHECH: <%s> <%s>', redirect_uri, code.redirect_uri_id.name)
         return redirect_uri == code.redirect_uri_id.name
 
     def get_default_redirect_uri(self, client_id, request, *args, **kwargs):

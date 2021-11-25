@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 import json
+import base64
 import logging
 import werkzeug.utils
 import werkzeug.wrappers
@@ -193,6 +194,15 @@ class OAuth2ProviderController(http.Controller):
 
         return werkzeug.utils.redirect(headers["Location"], code=status)
 
+    def _extract_auth(self, request):
+        """ Extract auth string from request headers """
+        auth = request.httprequest.environ.get("HTTP_AUTHORIZATION", " ")
+        auth_type, auth_string = auth.split(" ", 1)
+        if auth_type != "Basic":
+            return b""
+
+        return auth_string
+
     @http.route(
         "/oauth2/token", type="http", auth="none", methods=["POST"], csrf=False
     )
@@ -200,6 +210,7 @@ class OAuth2ProviderController(http.Controller):
         self,
         client_id=None,
         client_secret=None,
+        secret_code=None,
         redirect_uri=None,
         scope=None,
         code=None,
@@ -215,12 +226,20 @@ class OAuth2ProviderController(http.Controller):
         Not all parameters are required, depending on the application type
         """
         ensure_db()
+        # _logger.info('TOKEN client_id: %s', client_id)
 
         # If no client_id is specified, get it from session
         if client_id is None:
             client_id = http.request.session.get("oauth_credentials", {}).get(
                 "client_id"
             )
+        # If no client_id is specified, get it from header
+        if client_id is None:
+            auth_string = self._extract_auth(http.request)
+            auth_string_decoded = base64.b64decode(auth_string).decode('utf-8')
+            client_id, client_secret = auth_string_decoded.split(":", 1)
+            http.request.client_id = client_id
+            http.request.client_secret = client_secret
 
         client = (
             http.request.env["oauth.provider.client"]
@@ -231,7 +250,7 @@ class OAuth2ProviderController(http.Controller):
                 ]
             )
         )
-
+        # _logger.info('TOKEN client: %s', client)
         if not client:
             return self._json_response(
                 data={"error": "invalid_client_id"}, status=401
@@ -251,6 +270,7 @@ class OAuth2ProviderController(http.Controller):
                 ("code", "=", code),
             ]
         )
+        # _logger.info('TOKEN ext.code: %s', existing_code)
         if existing_code:
             credentials["odoo_user_id"] = existing_code.user_id.id
             credentials["scope"] = " ".join(
@@ -265,7 +285,7 @@ class OAuth2ProviderController(http.Controller):
         )
         if existing_token:
             credentials["odoo_user_id"] = existing_token.user_id.id
-
+        # _logger.info('TOKEN Cred: %s', credentials)
         headers, body, status = oauth2_server.create_token_response(
             uri,
             http_method=http_method,
