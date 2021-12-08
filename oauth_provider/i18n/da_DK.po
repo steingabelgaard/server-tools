@@ -64,7 +64,7 @@ msgstr ""
 #. module: oauth_provider
 #: model:ir.ui.view,arch_db:oauth_provider.authorization
 msgid "Authorize"
-msgstr ""
+msgstr "Godkend"
 
 #. module: oauth_provider
 #: selection:oauth.provider.client,application_type:0
@@ -510,7 +510,7 @@ msgstr ""
 #. module: oauth_provider
 #: model:ir.ui.view,arch_db:oauth_provider.authorization
 msgid "This application would like to access these resources :"
-msgstr ""
+msgstr "Denne side ønsker adgang til disse oplysninger :"
 
 #. module: oauth_provider
 #: model:ir.model.fields,field_description:oauth_provider.field_oauth_provider_token_token
