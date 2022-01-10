@@ -21,7 +21,7 @@ class OAuthProviderScope(models.Model):
     code = fields.Char(
         required=True, help="Code of the scope, used in OAuth requests."
     )
-    description = fields.Text(
+    description = fields.Html(
         required=True,
         translate=True,
         help="Description of the scope, displayed to the user.",
