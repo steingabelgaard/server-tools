@@ -125,6 +125,7 @@ class OAuth2ProviderController(http.Controller):
                 # Useful when the application is trusted
                 return self.authorize_post()
         except oauth2.FatalClientError as e:
+            _logger.exception('OAUTH Authorization Error 1')
             return http.request.render(
                 "oauth_provider.authorization_error",
                 {
@@ -133,6 +134,7 @@ class OAuth2ProviderController(http.Controller):
                 },
             )
         except oauth2.OAuth2Error as e:
+            _logger.exception('OAUTH Authorization Error 2')
             return http.request.render(
                 "oauth_provider.authorization_error",
                 {
