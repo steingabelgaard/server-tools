@@ -6,7 +6,7 @@ import base64
 import logging
 import werkzeug.utils
 import werkzeug.wrappers
-from datetime import date, datetime
+from datetime import datetime
 from odoo import http, fields
 from odoo.addons.web.controllers.main import ensure_db
 
@@ -17,12 +17,6 @@ try:
     from oauthlib import oauth2
 except ImportError:
     _logger.debug("Cannot `import oauthlib`.")
-
-
-def json_serialize(o):
-    if isinstance(o, (date, datetime)):
-        return o.isoformat()
-    raise TypeError ("Type %s not serializable" % type(o))
 
 
 class OAuth2ProviderController(http.Controller):
@@ -70,7 +64,7 @@ class OAuth2ProviderController(http.Controller):
             headers = {"Content-Type": "application/json"}
 
         return werkzeug.wrappers.BaseResponse(
-            json.dumps(data, default=json_serialize), status=status, headers=headers
+            json.dumps(data), status=status, headers=headers
         )
 
     @http.route(
